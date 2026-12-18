@@ -1,692 +1,281 @@
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hua Chao 趙驊</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --cream: #f5f0e8;
-      --ink: #1a1611;
-      --rust: #3a7d52;
-      --gold: #c9a84c;
-      --mist: #ddd8cc;
-      --pale: #ede8de;
-      --shadow: rgba(26,22,17,0.08);
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'Cormorant Garamond', serif;
-      background: var(--cream);
-      color: var(--ink);
-      overflow-x: hidden;
-    }
-
-    /* ── CURSOR ── */
-    body { cursor: none; }
-    #cursor {
-      position: fixed; top: 0; left: 0; z-index: 9999;
-      width: 10px; height: 10px;
-      background: var(--rust);
-      border-radius: 50%;
-      pointer-events: none;
-      transition: transform 0.15s ease, opacity 0.2s;
-      transform: translate(-50%, -50%);
-    }
-    #cursor-ring {
-      position: fixed; top: 0; left: 0; z-index: 9998;
-      width: 36px; height: 36px;
-      border: 1.5px solid var(--rust);
-      border-radius: 50%;
-      pointer-events: none;
-      transition: transform 0.35s cubic-bezier(0.23,1,0.32,1), opacity 0.2s;
-      transform: translate(-50%, -50%);
-      opacity: 0.5;
-    }
-
-    /* ── NAV ── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 1.4rem 3rem;
-      background: rgba(245,240,232,0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--mist);
-    }
-    .nav-logo {
-      font-family: 'Syne', sans-serif;
-      font-size: 0.8rem; font-weight: 700; letter-spacing: 0.15em;
-      text-transform: uppercase; color: var(--ink);
-      text-decoration: none;
-    }
-    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
-    .nav-links a {
-      font-family: 'DM Mono', monospace; font-size: 0.72rem;
-      letter-spacing: 0.08em; text-transform: uppercase;
-      color: var(--ink); text-decoration: none; opacity: 0.6;
-      transition: opacity 0.2s, color 0.2s;
-      position: relative;
-    }
-    .nav-links a::after {
-      content: ''; position: absolute; bottom: -3px; left: 0; right: 0;
-      height: 1px; background: var(--rust);
-      transform: scaleX(0); transition: transform 0.3s ease;
-    }
-    .nav-links a:hover { opacity: 1; color: var(--rust); }
-    .nav-links a:hover::after { transform: scaleX(1); }
-
-    /* ── intro ── */
-    .intro {
-      min-height: 100vh;
-      display: grid; grid-template-columns: 1fr 1fr;
-      padding-top: 5rem;
-      position: relative; overflow: hidden;
-    }
-    .intro-bg-text {
-      position: absolute; top: 50%; right: -2rem;
-      transform: translateY(-50%);
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(6rem, 14vw, 18rem); font-weight: 800;
-      color: transparent;
-      -webkit-text-stroke: 1px var(--mist);
-      line-height: 1; user-select: none; pointer-events: none;
-      z-index: 0;
-    }
-    .intro-left {
-      display: flex; flex-direction: column; justify-content: center;
-      padding: 5rem 3rem 5rem 5rem; z-index: 1;
-    }
-    .intro-tag {
-      font-family: 'DM Mono', monospace; font-size: 0.72rem;
-      letter-spacing: 0.2em; text-transform: uppercase;
-      color: var(--rust); margin-bottom: 1.5rem;
-      display: flex; align-items: center; gap: 1rem;
-    }
-    .intro-tag::before {
-      content: ''; display: block; width: 3rem; height: 1px; background: var(--rust);
-    }
-    h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(3.5rem, 6vw, 6rem);
-      font-weight: 300; line-height: 1.05;
-      letter-spacing: -0.01em;
-      margin-bottom: 1.5rem;
-    }
-    h1 em { font-style: italic; color: var(--rust); }
-    .intro-bio {
-      font-size: 1.15rem; font-weight: 300; line-height: 1.8;
-      color: rgba(26,22,17,0.7); max-width: 42ch;
-      margin-bottom: 2.5rem;
-    }
-    .intro-roles {
-      display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 3rem;
-    }
-    .role-pill {
-      font-family: 'DM Mono', monospace; font-size: 0.68rem;
-      letter-spacing: 0.08em; text-transform: uppercase;
-      padding: 0.4rem 1rem;
-      border: 1px solid var(--mist);
-      border-radius: 100px;
-      color: rgba(26,22,17,0.6);
-      transition: all 0.25s;
-    }
-    .role-pill:hover { border-color: var(--rust); color: var(--rust); }
-    .intro-cta { display: flex; gap: 1.2rem; flex-wrap: wrap; }
-    .btn {
-      font-family: 'DM Mono', monospace; font-size: 0.72rem;
-      letter-spacing: 0.1em; text-transform: uppercase;
-      padding: 0.85rem 2rem; text-decoration: none;
-      transition: all 0.25s;
-    }
-    .btn-primary {
-      background: var(--ink); color: var(--cream);
-    }
-    .btn-primary:hover { background: var(--rust); }
-    .btn-secondary {
-      border: 1px solid var(--ink); color: var(--ink);
-    }
-    .btn-secondary:hover { border-color: var(--rust); color: var(--rust); }
-
-    .intro-right {
-      display: flex; align-items: center; justify-content: center;
-      padding: 3rem 5rem 10rem 3rem; z-index: 1; position: relative;
-    }
-    .portrait-frame {
-      position: relative; width: min(240px, 70%);
-    }
-    .portrait-frame::before {
-      content: ''; position: absolute;
-      top: -8px; left: -8px; right: -8px; bottom: -8px;
-      border: 1.5px solid var(--gold);
-      border-radius: 50%; z-index: 0;
-    }
-    .portrait-frame img {
-      width: 100%; display: block;
-      position: relative; z-index: 1;
-      border-radius: 50%;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
-    }
-    .portrait-label {
-      position: absolute; bottom: -3rem; right: -1.5rem; z-index: 2;
-      font-family: 'DM Mono', monospace; font-size: 0.65rem;
-      letter-spacing: 0.15em; text-transform: uppercase;
-      color: var(--gold); writing-mode: vertical-rl;
-    }
-    .btn-products {
-      border: 1px solid var(--ink);
-      color: var(--ink);
-    }
-    .btn-products:hover {
-      border-color: var(--rust);
-      color: var(--rust);
-    }
-        
-
-    /* ── DIVIDER ── */
-    .divider {
-      display: flex; align-items: center; gap: 1.5rem;
-      padding: 0 5rem; margin: 1rem 0;
-    }
-    .divider-line { flex: 1; height: 1px; background: var(--mist); }
-    .divider-icon {
-      font-family: 'DM Mono', monospace; font-size: 0.65rem;
-      letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase;
-    }
-
-    /* ── SECTIONS ── */
-    section { padding: 6rem 5rem; }
-    .section-header {
-      display: flex; align-items: baseline; gap: 1.5rem;
-      margin-bottom: 4rem;
-    }
-    .section-num {
-      font-family: 'DM Mono', monospace; font-size: 0.65rem;
-      letter-spacing: 0.15em; color: var(--rust); opacity: 0.7;
-    }
-    h2 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 300;
-      letter-spacing: -0.01em;
-    }
-    h2 span { font-style: italic; }
-
-    /* ── BLOG ── */
-    #blog { background: var(--pale); }
-    .blog-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 1px; background: var(--mist); border: 1px solid var(--mist);
-    }
-    .blog-card {
-      background: var(--pale); padding: 2.2rem;
-      text-decoration: none; color: var(--ink);
-      display: flex; flex-direction: column; gap: 1rem;
-      transition: background 0.25s;
-      position: relative; overflow: hidden;
-    }
-    .blog-card::before {
-      content: ''; position: absolute;
-      top: 0; left: 0; width: 3px; height: 100%;
-      background: var(--rust); transform: scaleY(0);
-      transform-origin: top; transition: transform 0.35s ease;
-    }
-    .blog-card:hover { background: white; }
-    .blog-card:hover::before { transform: scaleY(1); }
-    .blog-date {
-      font-family: 'DM Mono', monospace; font-size: 0.65rem;
-      letter-spacing: 0.1em; color: var(--rust); opacity: 0.8;
-    }
-    .blog-title {
-      font-size: 1.1rem; font-weight: 400; line-height: 1.5;
-      flex: 1;
-    }
-    .blog-arrow {
-      font-family: 'DM Mono', monospace; font-size: 0.65rem;
-      letter-spacing: 0.1em; text-transform: uppercase;
-      color: rgba(26,22,17,0.4);
-      transition: color 0.2s, letter-spacing 0.2s;
-      display: flex; align-items: center; gap: 0.5rem;
-    }
-    .blog-card:hover .blog-arrow { color: var(--rust); letter-spacing: 0.2em; }
-
-    /* ── PROJECTS ── */
-    #projects { background: var(--cream); }
-    .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
-    .project-card {
-      padding: 2.8rem; border: 1px solid var(--mist);
-      position: relative; overflow: hidden;
-      transition: border-color 0.3s;
-    }
-    .project-card:hover { border-color: var(--rust); }
-    .project-num {
-      font-family: 'DM Mono', monospace; font-size: 0.65rem;
-      letter-spacing: 0.12em; color: var(--gold); margin-bottom: 1.2rem;
-    }
-    .project-title {
-      font-size: 1.6rem; font-weight: 400; margin-bottom: 1rem; line-height: 1.2;
-    }
-    .project-desc {
-      font-size: 0.95rem; line-height: 1.8; color: rgba(26,22,17,0.65);
-      margin-bottom: 1.5rem;
-    }
-    .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.5rem; }
-    .tag {
-      font-family: 'DM Mono', monospace; font-size: 0.6rem;
-      letter-spacing: 0.06em; padding: 0.25rem 0.6rem;
-      background: var(--pale); color: rgba(26,22,17,0.55);
-    }
-    .project-link {
-      font-family: 'DM Mono', monospace; font-size: 0.68rem;
-      letter-spacing: 0.12em; text-transform: uppercase;
-      color: var(--rust); text-decoration: none;
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      transition: gap 0.2s;
-    }
-    .project-link:hover { gap: 0.9rem; }
-
-    /* ── PUBLICATIONS ── */
-    #publications { background: var(--ink); color: var(--cream); }
-    #publications h2 { color: var(--cream); }
-    #publications .section-num { color: var(--gold); }
-    .pub-type {
-      font-family: 'DM Mono', monospace; font-size: 0.65rem;
-      letter-spacing: 0.2em; text-transform: uppercase;
-      color: var(--gold); margin-bottom: 1.5rem; margin-top: 3rem;
-      display: flex; align-items: center; gap: 1rem;
-    }
-    .pub-type::after {
-      content: ''; flex: 1; height: 1px; background: rgba(255,255,255,0.1);
-    }
-    .pub-type:first-of-type { margin-top: 0; }
-    .pub-item {
-      padding: 1.4rem 0;
-      border-bottom: 1px solid rgba(255,255,255,0.07);
-      display: flex; justify-content: space-between; align-items: flex-start;
-      gap: 2rem;
-    }
-    .pub-item a {
-      color: var(--cream); text-decoration: none;
-      font-size: 1.05rem; font-weight: 300; line-height: 1.6;
-      flex: 1; transition: color 0.2s;
-    }
-    .pub-item a:hover { color: var(--gold); }
-    .pub-badge {
-      font-family: 'DM Mono', monospace; font-size: 0.6rem;
-      letter-spacing: 0.1em; text-transform: uppercase;
-      padding: 0.25rem 0.6rem; border: 1px solid rgba(255,255,255,0.15);
-      color: rgba(255,255,255,0.4); white-space: nowrap; flex-shrink: 0;
-    }
-
-    /* ── FOOTER ── */
-    footer {
-      background: var(--cream); padding: 3rem 5rem;
-      display: flex; justify-content: space-between; align-items: center;
-      border-top: 1px solid var(--mist);
-    }
-    .footer-name {
-      font-family: 'Syne', sans-serif; font-size: 0.75rem; font-weight: 700;
-      letter-spacing: 0.15em; text-transform: uppercase;
-    }
-    .footer-copy {
-      font-family: 'DM Mono', monospace; font-size: 0.65rem;
-      letter-spacing: 0.08em; color: rgba(26,22,17,0.4);
-    }
-    .footer-links { display: flex; gap: 1.5rem; }
-    .footer-links a {
-      font-family: 'DM Mono', monospace; font-size: 0.65rem;
-      letter-spacing: 0.1em; text-transform: uppercase;
-      color: rgba(26,22,17,0.5); text-decoration: none;
-      transition: color 0.2s;
-    }
-    .footer-links a:hover { color: var(--rust); }
-
-    .intro-socials {
-      display: flex; gap: 0.7rem; margin-bottom: 2rem;
-    }
-    .intro-social {
-      display: flex; align-items: center; justify-content: center;
-      width: 44px; height: 44px;
-      border: 1px solid var(--mist); border-radius: 50%;
-      color: rgba(26,22,17,0.5);
-      transition: color 0.2s, border-color 0.2s, background 0.2s;
-    }
-    .intro-social:hover { color: var(--rust); border-color: var(--rust); background: rgba(184,92,56,0.06); }
-    .footer-links .social-icon {
-      display: flex; align-items: center; justify-content: center;
-      width: 28px; height: 28px;
-      border: 1px solid var(--mist); border-radius: 50%;
-      color: rgba(26,22,17,0.5);
-      transition: color 0.2s, border-color 0.2s;
-    }
-    .footer-links .social-icon:hover { color: var(--rust); border-color: var(--rust); }
-
-    /* ── ANIMATIONS ── */
-    .reveal {
-      opacity: 0; transform: translateY(30px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-    .reveal.visible { opacity: 1; transform: none; }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 900px) {
-      nav { padding: 1.2rem 1.5rem; }
-      .nav-links { gap: 1.5rem; }
-      .intro { grid-template-columns: 1fr; display: flex; flex-direction: column; }
-      .intro-right {
-        display: flex;
-        justify-content: center;
-        padding: 6rem 1.5rem 0;
-        order: -1;
-      }
-      .portrait-frame { width: 120px; }
-      .intro-left { padding: 1.5rem 1.5rem 3rem; }
-      section { padding: 4rem 1.5rem; }
-      .projects-grid { grid-template-columns: 1fr; }
-      footer { flex-direction: column; gap: 1rem; text-align: center; }
-      .divider { padding: 0 1.5rem; }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+    <title>Hua Chao 趙驊</title>
+    <meta name="description"
+          content="Hua Chao — researcher, builder and startup founder.">
+    <link rel="stylesheet" href="styles.css">
 </head>
-<body>
 
-<div id="cursor"></div>
-<div id="cursor-ring"></div>
+<body id="top">
 
-<!-- NAV -->
-<nav>
-  <a href="#top" class="nav-logo">Dr Hua Chao</a>
-  <ul class="nav-links">
-    <li><a href="#blog">Blog</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#publications">Publications</a></li>
-    <li><a href="https://drhuazhao.github.io/personal-hobbies" target="_blank">Hobbies</a></li>
-    <li><a href="https://scholar.google.co.uk/citations?user=tsb1mN4AAAAJ" target="_blank">Scholar ↗</a></li>
-  </ul>
-</nav>
+<header>
+    <a class="brand" href="#top">Dr Hua Chao</a>
 
-<!-- WEBINTROme -->
-<section class="intro" id="top">
-  <div class="intro-bg-text">HC</div>
-  <div class="intro-left">
-    
-    <h1>Hua<br><em>Chao 趙驊</em></h1>
-    <p class="intro-bio">
-     I build things.
+    <nav>
+        <a href="#projects">Projects</a>
+        <a href="#blog">Writing</a>
+        <a href="#publications">Publications</a>
+        <a href="personal-hobbies.html">Hobbies</a>
+    </nav>
+</header>
 
-      Sometimes useful. Sometimes experimental. Always driven by curiosity.
+<main>
 
-      I’m Hua Chao (趙驊) — a builder, researcher, and startup founder with a PhD in machine learning.
+    <!-- Introduction -->
 
-      I work across AI, software, and education, while exploring ideas in physics, philosophy, and beyond.
+    <section class="intro">
+        <div>
+            <h1>Hua Chao <span>趙驊</span></h1>
 
-      Building, learning, and figuring things out along the way.
-    </p>
-    <div class="intro-socials">
-      <a href="https://www.linkedin.com/in/hua-bobby-zhao-60287ab0" target="_blank" class="intro-social" title="LinkedIn">
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-      </a>
-      <a href="https://x.com/Huazhao18" target="_blank" class="intro-social" title="X (Twitter)">
-        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-      </a>
-      <a href="https://medium.com/@zhaohua819" target="_blank" class="intro-social" title="Medium">
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></svg>
-      </a>
-    </div>
-    <div class="intro-roles">
-      <span class="role-pill">Machine Learning</span>
-      <span class="role-pill">Builder</span>
-      <span class="role-pill">Startup Founder</span>
-      <span class="role-pill">System Design</span>
-      <span class="role-pill">Artificial Intelligence</span>
-    </div>
-    <div class="intro-cta">
-      <a href="#projects" class="btn btn-products">Projects</a>
-      <a href="#publications" class="btn btn-primary">View Publications</a>
-      <a href="https://scholar.google.co.uk/citations?user=tsb1mN4AAAAJ" class="btn btn-secondary" target="_blank">Google Scholar ↗</a>
-    </div>
-  </div>
-  <div class="intro-right">
-    <div class="portrait-frame">
-      <img src="https://drhuazhao.github.io/profile.jpg" alt="Dr. Hua Chao" />
-      <span class="portrait-label">PhD · ML · AI</span>
-    </div>
-  </div>
-</section>
+            <p class="subtitle">
+                Researcher · Builder · Startup founder
+            </p>
 
-<div class="divider">
-  <div class="divider-line"></div>
-  <div class="divider-icon">✦</div>
-  <div class="divider-line"></div>
-</div>
+            <p>
+                I build things. Sometimes useful.
+                Sometimes experimental.
+                Always driven by curiosity.
+            </p>
 
-<!-- BLOG -->
-<section id="blog">
-  <div class="section-header reveal">
-    <span class="section-num">01</span>
-    <h2>Recent <span>Writing</span></h2>
-  </div>
-  <div class="blog-grid">
-    
-     <a class="blog-card reveal" href="https://medium.com/@zhaohua819/from-the-mongol-empires-global-integration-to-columbus-s-sugar-plantation-economy-analysis-part-00a04c954c71" target="_blank">
-      <span class="blog-date">04 May 2026</span>
-      <span class="blog-title">From the Mongol Empire’s Global Integration to Columbus’s Sugar Plantation Economy (Analysis Part I)</span>
-      <span class="blog-arrow">Read on Medium →</span>
-    </a>
-    
-    <a class="blog-card reveal" href="https://medium.com/@zhaohua819/why-i-create-cucumber-word-decks-app-ef0d45438eb0" target="_blank">
-      <span class="blog-date">04 April 2026</span>
-      <span class="blog-title">Why I Created Cucumber: Word Decks App</span>
-      <span class="blog-arrow">Read on Medium →</span>
-    </a>
-    <a class="blog-card reveal" href="https://medium.com/@zhaohua819/sugar-coated-promises-kongming-lanterns-and-my-first-street-stall-41d75b9da0c3" target="_blank">
-      <span class="blog-date">14 Mar 2026</span>
-      <span class="blog-title">Sugar-Coated Promises, Kongming Lanterns, and My First Street Stall</span>
-      <span class="blog-arrow">Read on Medium →</span>
-    </a>
-    <a class="blog-card reveal" href="https://medium.com/@zhaohua819/the-real-development-of-data-and-ai-and-their-inherent-limitations-10a54b4baaa2" target="_blank">
-      <span class="blog-date">30 Jan 2026</span>
-      <span class="blog-title">The Real Development of Data and AI and Their Inherent Limitations</span>
-      <span class="blog-arrow">Read on Medium →</span>
-    </a>
-    <a class="blog-card reveal" href="https://medium.com/@zhaohua819/recently-youtube-inexplicably-recommended-a-historical-drama-to-me-called-half-moon-chronicle-566cf21ed642" target="_blank">
-      <span class="blog-date">11 Jan 2026</span>
-      <span class="blog-title">The Distorted Values Behind a Historical Drama</span>
-      <span class="blog-arrow">Read on Medium →</span>
-    </a>
-    <a class="blog-card reveal" href="https://medium.com/@zhaohua819/the-magic-of-hieroglyphs-a65cd87a2bdb" target="_blank">
-      <span class="blog-date">08 Dec 2025</span>
-      <span class="blog-title">The Magic of Hieroglyphs</span>
-      <span class="blog-arrow">Read on Medium →</span>
-    </a>
-    <a class="blog-card reveal" href="https://medium.com/@zhaohua819/llm-evolution-8a04a6f10aee" target="_blank">
-      <span class="blog-date">15 Nov 2025</span>
-      <span class="blog-title">LLM Evolution</span>
-      <span class="blog-arrow">Read on Medium →</span>
-    </a>
-    <a class="blog-card reveal" href="https://medium.com/@zhaohua819/a-memoir-the-left-behind-children-who-grew-toward-the-sun-5405d65714d2" target="_blank">
-      <span class="blog-date">09 Oct 2025</span>
-      <span class="blog-title">A Memoir: The Left-behind Children Who Grew Toward the Sun</span>
-      <span class="blog-arrow">Read on Medium →</span>
-    </a>
-  </div>
-</section>
+            <p>
+                I have a PhD in machine learning and work
+                across AI, software and education.
+                My interests also include physics,
+                philosophy and system design.
+            </p>
 
-<div class="divider">
-  <div class="divider-line"></div>
-  <div class="divider-icon">✦</div>
-  <div class="divider-line"></div>
-</div>
+            <div class="links">
+                <a href="https://github.com/drhuazhao">
+                    GitHub
+                </a>
+                <a href="https://scholar.google.co.uk/citations?user=tsb1mN4AAAAJ">
+                    Google Scholar
+                </a>
+                <a href="https://www.linkedin.com/in/hua-bobby-zhao-60287ab0">
+                    LinkedIn
+                </a>
+                <a href="https://medium.com/@zhaohua819">
+                    Medium
+                </a>
+                <a href="https://x.com/Huazhao18">X</a>
+            </div>
+        </div>
 
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="section-header reveal">
-    <span class="section-num">02</span>
-    <h2>Selected <span>Projects</span></h2>
-  </div>
-  <div class="projects-grid">
-     <div class="project-card reveal">
-      <div class="project-num">Project 01</div>
-      <h3 class="project-title">Light, Thermal Energy, and the Human Magnetic Field</h3>
-      <p class="project-desc">This project focuses on 
-        sensing the human magnetic field and exploring how it relates to the energy generated by human thought activity. More details will be developed soon. </p>
-      <div class="project-tags">
-        <span class="tag">TypeScript</span>
-        <span class="tag">React Native</span>
-        <span class="tag">Expo</span>
-        <span class="tag">SQLite</span>
-        <span class="tag">REST API</span>
-        <span class="tag">Mobile UI</span>
-      </div>
-    </div>
-    
-    <div class="project-card reveal">
-      <div class="project-num">Project 02</div>
-      <h3 class="project-title">Cucumber: Word Decks App</h3>
-      <p class="project-desc">Built it to help people learn vocabulary more effectively. 
-        Implemented adaptive review scheduling and progress tracking, focusing on user experience and efficient data handling. </p>
-      <div class="project-tags">
-        <span class="tag">TypeScript</span>
-        <span class="tag">React Native</span>
-        <span class="tag">Expo</span>
-        <span class="tag">SQLite</span>
-        <span class="tag">REST API</span>
-        <span class="tag">Mobile UI</span>
-      </div>
-       <a class="project-link" href="https://t.co/GQ8nnH5pEd" target="_blank">View App →</a>
-    </div>
-    <div class="project-card reveal">
-      <div class="project-num">Project 03</div>
-      <h3 class="project-title">Fraud Detection System</h3>
-      <p class="project-desc">Machine learning system for detecting fraudulent transactions using classification models and data analysis techniques.</p>
-      <div class="project-tags">
-        <span class="tag">Python</span>
-        <span class="tag">Scikit-learn</span>
-        <span class="tag">Pandas</span>
-        <span class="tag">Data Analysis</span>
-      </div>
-      <a class="project-link" href="https://github.com/drhuazhao/fraud-detection-project" target="_blank">View on GitHub →</a>
-    </div>
-  </div>
-</section>
+        <img class="portrait"
+             src="profile.jpg"
+             alt="Portrait of Dr Hua Chao">
+    </section>
 
-<div class="divider">
-  <div class="divider-line"></div>
-  <div class="divider-icon">✦</div>
-  <div class="divider-line"></div>
-</div>
+    <!-- Projects -->
 
-<!-- PUBLICATIONS -->
-<section id="publications">
-  <div class="section-header reveal">
-    <span class="section-num">03</span>
-    <h2>Publications &amp; <span>Research</span></h2>
-  </div>
+    <section id="projects">
 
-  <div class="pub-type reveal">Journal Articles</div>
+        <h2>Selected projects</h2>
 
-  <div class="pub-item reveal">
-    <a href="https://www.graphyonline.com/archives/archivedownload.php?pid=IJCSE-183" target="_blank">
-      A Novel Method on Translating People's Names in Mandarin — "LT-NTM"
-    </a>
-    <span class="pub-badge">Journal</span>
-  </div>
-  <div class="pub-item reveal">
-    <a href="https://irispublishers.com/gjes/pdf/GJES.MS.ID.000740.pdf" target="_blank">
-      A Novel Method on Translating People's Names in Mandarin — "DT-NTM"
-    </a>
-    <span class="pub-badge">Journal</span>
-  </div>
+        <article>
+            <h3>
+                Light, Thermal Energy, and the
+                Human Magnetic Field
+            </h3>
 
-  <div class="pub-type reveal">Conference Papers</div>
+            <p>
+                An exploratory project on measuring
+                human magnetic fields and investigating
+                possible relationships with thought activity.
+            </p>
+        </article>
 
-  <div class="pub-item reveal">
-    <a href="https://dl.acm.org/doi/10.1145/3504006.3504022" target="_blank">
-      A Novel Method That Identifies The Hidden Properties Of A Person's Name In Kanji or Hanzi
-    </a>
-    <span class="pub-badge">ACM</span>
-  </div>
-  <div class="pub-item reveal">
-    <a href="https://www.computer.org/csdl/proceedings-article/csci/2017/2652a222/17D45WrVgfD" target="_blank">
-      Advance Gender Prediction Tool of First Names and Its Use in Analysing Gender Disparity in CS in the UK, Malaysia and China
-    </a>
-    <span class="pub-badge">IEEE</span>
-  </div>
-  <div class="pub-item reveal">
-    <a href="https://www.researchgate.net/publication/364711146_Recursion_identify_algorithm_for_Gender_Prediction_with_Chinese_names" target="_blank">
-      Recursion Identification Algorithm for Gender Prediction with Chinese Names
-    </a>
-    <span class="pub-badge">Conference</span>
-  </div>
-  <div class="pub-item reveal">
-    <a href="https://scispace.com/papers/a-decision-tree-method-on-fuzzy-name-identification-from-3btupipqwm" target="_blank">
-      A Decision Tree Method on Fuzzy Name Identification from Chinese Phonemic Names to Chinese Names
-    </a>
-    <span class="pub-badge">Conference</span>
-  </div>
-  <div class="pub-item reveal">
-    <a href="https://dblp.org/db/conf/mldm/mldm2019-1.html#YinZK19" target="_blank">
-      A Novel Phonetic Algorithm for Predicting Chinese Names using Chinese Pinyin
-    </a>
-    <span class="pub-badge">MLDM</span>
-  </div>
-</section>
+        <article>
+            <h3>Cucumber: Word Decks App</h3>
 
-<!-- FOOTER -->
+            <p>
+                A vocabulary learning app with adaptive
+                review scheduling and progress tracking.
+            </p>
+
+            <p class="meta">
+                TypeScript · React Native · Expo · SQLite
+            </p>
+
+            <a href="https://t.co/GQ8nnH5pEd">
+                View app
+            </a>
+        </article>
+
+        <article>
+            <h3>Fraud Detection System</h3>
+
+            <p>
+                Detecting fraudulent transactions through
+                machine learning and data analysis.
+            </p>
+
+            <p class="meta">
+                Python · Scikit-learn · Pandas
+            </p>
+
+            <a href="https://github.com/drhuazhao/fraud-detection-project">
+                View on GitHub
+            </a>
+        </article>
+
+    </section>
+
+    <!-- Writing -->
+
+    <section id="blog">
+
+        <h2>Recent writing</h2>
+
+        <div class="entry">
+            <time>04 May 2026</time>
+            <a href="https://medium.com/@zhaohua819/from-the-mongol-empires-global-integration-to-columbus-s-sugar-plantation-economy-analysis-part-00a04c954c71">
+                From the Mongol Empire’s Global Integration
+                to Columbus’s Sugar Plantation Economy
+            </a>
+        </div>
+
+        <div class="entry">
+            <time>04 Apr 2026</time>
+            <a href="https://medium.com/@zhaohua819/why-i-create-cucumber-word-decks-app-ef0d45438eb0">
+                Why I Created Cucumber: Word Decks App
+            </a>
+        </div>
+
+        <div class="entry">
+            <time>14 Mar 2026</time>
+            <a href="https://medium.com/@zhaohua819/sugar-coated-promises-kongming-lanterns-and-my-first-street-stall-41d75b9da0c3">
+                Sugar-Coated Promises, Kongming Lanterns,
+                and My First Street Stall
+            </a>
+        </div>
+
+        <div class="entry">
+            <time>30 Jan 2026</time>
+            <a href="https://medium.com/@zhaohua819/the-real-development-of-data-and-ai-and-their-inherent-limitations-10a54b4baaa2">
+                The Real Development of Data and AI
+                and Their Inherent Limitations
+            </a>
+        </div>
+
+        <div class="entry">
+            <time>11 Jan 2026</time>
+            <a href="https://medium.com/@zhaohua819/recently-youtube-inexplicably-recommended-a-historical-drama-to-me-called-half-moon-chronicle-566cf21ed642">
+                The Distorted Values Behind a Historical Drama
+            </a>
+        </div>
+
+        <div class="entry">
+            <time>08 Dec 2025</time>
+            <a href="https://medium.com/@zhaohua819/the-magic-of-hieroglyphs-a65cd87a2bdb">
+                The Magic of Hieroglyphs
+            </a>
+        </div>
+
+        <div class="entry">
+            <time>15 Nov 2025</time>
+            <a href="https://medium.com/@zhaohua819/llm-evolution-8a04a6f10aee">
+                LLM Evolution
+            </a>
+        </div>
+
+        <div class="entry">
+            <time>09 Oct 2025</time>
+            <a href="https://medium.com/@zhaohua819/a-memoir-the-left-behind-children-who-grew-toward-the-sun-5405d65714d2">
+                A Memoir: The Left-behind Children
+                Who Grew Toward the Sun
+            </a>
+        </div>
+
+    </section>
+
+    <!-- Publications -->
+
+    <section id="publications">
+
+        <h2>Publications &amp; research</h2>
+
+        <h3 class="group">Journal articles</h3>
+
+        <div class="pub">
+            <a href="https://www.graphyonline.com/archives/archivedownload.php?pid=IJCSE-183">
+                A Novel Method on Translating People’s
+                Names in Mandarin — LT-NTM
+            </a>
+        </div>
+
+        <div class="pub">
+            <a href="https://irispublishers.com/gjes/pdf/GJES.MS.ID.000740.pdf">
+                A Novel Method on Translating People’s
+                Names in Mandarin — DT-NTM
+            </a>
+        </div>
+
+        <h3 class="group">Conference papers</h3>
+
+        <div class="pub">
+            <a href="https://dl.acm.org/doi/10.1145/3504006.3504022">
+                A Novel Method That Identifies The Hidden
+                Properties Of A Person’s Name In Kanji or Hanzi
+            </a>
+        </div>
+
+        <div class="pub">
+            <a href="https://www.computer.org/csdl/proceedings-article/csci/2017/2652a222/17D45WrVgfD">
+                Advance Gender Prediction Tool of First Names
+                and Its Use in Analysing Gender Disparity
+                in CS in the UK, Malaysia and China
+            </a>
+        </div>
+
+        <div class="pub">
+            <a href="https://www.researchgate.net/publication/364711146_Recursion_identify_algorithm_for_Gender_Prediction_with_Chinese_names">
+                Recursion Identification Algorithm for
+                Gender Prediction with Chinese Names
+            </a>
+        </div>
+
+        <div class="pub">
+            <a href="https://scispace.com/papers/a-decision-tree-method-on-fuzzy-name-identification-from-3btupipqwm">
+                A Decision Tree Method on Fuzzy Name
+                Identification from Chinese Phonemic
+                Names to Chinese Names
+            </a>
+        </div>
+
+        <div class="pub">
+            <a href="https://dblp.org/db/conf/mldm/mldm2019-1.html#YinZK19">
+                A Novel Phonetic Algorithm for Predicting
+                Chinese Names using Chinese Pinyin
+            </a>
+        </div>
+
+    </section>
+
+</main>
+
 <footer>
- 
-  <div class="footer-links">
-    <a href="https://medium.com/@zhaohua819" target="_blank">Medium</a>
-    <a href="https://scholar.google.co.uk/citations?user=tsb1mN4AAAAJ" target="_blank">Scholar</a>
-    <a href="https://github.com/drhuazhao" target="_blank">GitHub</a>
-    <a href="https://drhuazhao.github.io/personal-hobbies" target="_blank">Hobbies</a>
-    <a href="https://www.linkedin.com/in/hua-bobby-zhao-60287ab0" target="_blank" class="social-icon" title="LinkedIn">
-      <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-    </a>
-    <a href="https://x.com/Huazhao18" target="_blank" class="social-icon" title="X (Twitter)">
-      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-    </a>
-  </div>
-  <div class="footer-copy">© Dr. Hua Chao</div>
+    <div class="links">
+        <a href="https://github.com/drhuazhao">GitHub</a>
+        <a href="https://scholar.google.co.uk/citations?user=tsb1mN4AAAAJ">
+            Google Scholar
+        </a>
+        <a href="https://www.linkedin.com/in/hua-bobby-zhao-60287ab0">
+            LinkedIn
+        </a>
+        <a href="https://medium.com/@zhaohua819">Medium</a>
+        <a href="https://x.com/Huazhao18">X</a>
+        <a href="personal-hobbies.html">Hobbies</a>
+    </div>
+
+    <p>© Dr Hua Chao</p>
 </footer>
 
-<script>
-  // Custom cursor
-  const cursor = document.getElementById('cursor');
-  const ring = document.getElementById('cursor-ring');
-  let mx = 0, my = 0, rx = 0, ry = 0;
-  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
-  (function animate() {
-    cursor.style.transform = `translate(${mx}px, ${my}px) translate(-50%,-50%)`;
-    rx += (mx - rx) * 0.12;
-    ry += (my - ry) * 0.12;
-    ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%,-50%)`;
-    requestAnimationFrame(animate);
-  })();
-  document.querySelectorAll('a, button').forEach(el => {
-    el.addEventListener('mouseenter', () => {
-      cursor.style.transform += ' scale(1.8)';
-      ring.style.opacity = '0.8';
-      ring.style.transform += ' scale(1.4)';
-    });
-    el.addEventListener('mouseleave', () => {
-      ring.style.opacity = '0.5';
-    });
-  });
-
-  // Scroll reveal
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach((e, i) => {
-      if (e.isIntersecting) {
-        setTimeout(() => e.target.classList.add('visible'), i * 60);
-      }
-    });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-</script>
 </body>
 </html>
