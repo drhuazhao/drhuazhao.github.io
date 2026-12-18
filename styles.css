@@ -61,9 +61,11 @@ nav, .links {
 }
 
 .portrait {
-    width: 100%;
-    height: auto;
-    border-radius: 8px;
+    width: 165px;
+    height: 165px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
     display: block;
 }
 
@@ -171,9 +173,10 @@ footer {
     }
 
     .portrait {
-        width: 140px;
-        grid-row: 1;
-    }
+    width: 140px;
+    height: 140px;
+    grid-row: 1;
+}
 
     .entry {
         grid-template-columns: 1fr;
